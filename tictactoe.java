@@ -1,8 +1,5 @@
-//tres en raya contra ia
-//puedes elegir entre tres dificultades facil, normal, dificil.
-//en el modo facil la ia juegas movimientos aleatorios.
-//en el modo normal la ia solo predice unas jugadas por delante
-//en el modo dificil la ia predice todas las jugadas hasta el final
+//tres en raya contra ia modo imposible
+//en el modo imposible la ia predice todas las jugadas hasta el final
 
 import java.util.Scanner;
 improt java.util.Random;
@@ -10,49 +7,60 @@ improt java.util.Random;
 public class tictactoe{
 
   public static void main(String[]args){
-    juego(menu());
+    juego();
   }
   
-  public static int menu(){
-    System.out.println("DIFICULTAD");
-    System.out.println("==========");
-    System.out.println("1.FACIL   ");
-    System.out.println("2.NORMAL  ");
-    System.out.println("3.DIFICIL ");
-    return imput();
-  }
-  
-  public static void game(int dificultad){
-    String [] tablero = new String [9]; 
+  public static void game(){
+    char [] tablero = new char [9]; 
     do{
-      System.out.println(""+tablero[1]+""+"|"+""+tablero[2]+""+"|"+""+tablero[3]+"");
+      System.out.println(""+tablero[0]+""+"|"+""+tablero[1]+""+"|"+""+tablero[3]+"");
       System.out.println("---+---+---");
-      System.out.println(""+tablero[4]+""+"|"+""+tablero[5]+""+"|"+""+tablero[8]+"");
+      System.out.println(""+tablero[3]+""+"|"+""+tablero[4]+""+"|"+""+tablero[5]+"");
       System.out.println("---+---+---");
-      System.out.println(""+tablero[7]+""+"|"+""+tablero[8]+""+"|"+""+tablero[9]+"");
+      System.out.println(""+tablero[6]+""+"|"+""+tablero[7]+""+"|"+""+tablero[8]+"");
       if(turno==1){
-        tablero[ia()]="x";
+        tablero[ia(tablero)]='x';
         turno--;
       }
       if(turno==0){
-        tablero[imput()]="o";
+        tablero[imput()]='o';
         turno++;
       }
-    }while();
+    }while(!tresEnRaya());
   }
   
-  public static int ia(){
-    
-  }
-  public static boolean tresEnRaya(){
-  
+  public static int ia(char []tablero){
+    char [] tableroaux = aux(tablero);
+    if()
   }
   
-  public static void aux(String []tablero){
+  public static boolean tresEnRaya(char []tablero){
+    if(tablero[1]==tablero[2]&&tablero[2]==tablero[3])
+      return true;
+    else if(tablero[0]==tablero[4]&&tablero[4]==tablero[8])
+      return true;
+    else if(tablero[0]==tablero[3]&&tablero[3]==tablero[6])
+      return true;
+    else if(tablero[1]==tablero[4]&&tablero[4]==tablero[7])
+      return true;
+    else if(tablero[2]==tablero[5]&&tablero[5]==tablero[8])
+      return true;
+    else if(tablero[3]==tablero[4]&&tablero[4]==tablero[5])
+      return true;
+    else if(tablero[6]==tablero[7]&&tablero[7]==tablero[8])
+      return true;
+    else if(tablero[6]==tablero[4]&&tablero[4]==tablero[2])
+      return true;
+    else
+      return false;
+  }
+  
+  public static char[] aux(char []tablero){
     String [] aux = new String [9];
     for(int i; i<10; 1++){
-      aux[0]=tablero[0];
+      aux[i]=tablero[i];
     }
+    return aux;
   }
   
   public static int imput(){
@@ -65,3 +73,22 @@ public class tictactoe{
   }
   
 }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
