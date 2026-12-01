@@ -1,32 +1,36 @@
 //tres en raya contra ia modo imposible
 //en el modo imposible juega la mejor jugada posible de cada turno
 
+import java.util.InputMismatchException;
 import java.util.Scanner;
 
 public class tictactoe{
 
   public static void main(String[]args){
-    juego();
+    game();
   }
   
   public static void game(){
-    char [] tablero = new char {' ',' ',' ',' ',' ',' ',' ',' ',' '};
+    
+    char [] tablero = {' ',' ',' ',' ',' ',' ',' ',' ',' '};
     int turno = -1;
+    
     do{
-      System.out.println(""+tablero[0]+""+"|"+""+tablero[1]+""+"|"+""+tablero[2]+"");
-      System.out.println("---+---+---");
-      System.out.println(""+tablero[3]+""+"|"+""+tablero[4]+""+"|"+""+tablero[5]+"");
-      System.out.println("---+---+---");
-      System.out.println(""+tablero[6]+""+"|"+""+tablero[7]+""+"|"+""+tablero[8]+"");
+      mostrarTablero(tablero);
       if(turno==1){
-        tablero[ia(aux(tablero),turno)]='x';
+        tablero[ia(aux(tablero),tablero,turno)]='x';
         turno*=-1;
-      }
-      if(turno==-1){
-        tablero[imput()]='o';
+      }else if(turno==-1){
+        tablero[imput(tablero)]='o';
         turno*=-1;
       }
     }while(tresEnRaya(tablero)==-2);
+    
+    for(int i=0;i<30;i++){
+        System.out.println();
+    }
+    mostrarTablero(tablero);
+    
     if(tresEnRaya(tablero)==-1)
       System.out.println("HAS GANADO");
     else if(tresEnRaya(tablero)==1)
@@ -35,37 +39,71 @@ public class tictactoe{
        System.out.println("EMPATE");
   }
 
-  public static int ia(char []tableroAux,char []tablero, turnos){
-    int peso=0;
-    itn resultado=0;
+  public static void mostrarTablero(char []tablero){
+    
+    char [] num={'1','2','3','4','5','6','7','8','9'};
+    
+    for(int i=0;i<tablero.length;i++)
+      if(tablero[i]==' ')
+        tablero[i]=num[i];
+
+    for(int i=0;i<30;i++){
+        System.out.println();
+    }
+    System.out.println(" CASILLA (1-9)");
+    System.out.println("");
+    System.out.println(" "+tablero[0]+" "+" | "+" "+tablero[1]+" "+" | "+" "+tablero[2]+" ");
+    System.out.println("- - + - - + - -");
+    System.out.println(" "+tablero[3]+" "+" | "+" "+tablero[4]+" "+" | "+" "+tablero[5]+" ");
+    System.out.println("- - + - - + - -");
+    System.out.println(" "+tablero[6]+" "+" | "+" "+tablero[7]+" "+" | "+" "+tablero[8]+" ");
+    for(int i=0;i<tablero.length;i++)
+      if(tablero[i]==num[i])
+        tablero[i]=' ';
+  }
+
+  public static int ia(char []tableroAux,char []tablero,int turno){
+    
+    int resultado=0;
     int [] best = new int [9];
+    int beat;
+    
+    if(turno==1)
+      beat=-1;
+    else
+      beat=1;
     for(int i=0;i<tableroAux.length;i++){
       if(tableroAux[i]==' '){
         if(turno==1){
           tableroAux[i]='x';
-          turno*=-1;
         }else{
           tableroAux[i]='o';
-          turno*=-1;
         }
-        resultado=ia(tableroAux,tablero,turnos*-1);
-        peso+=resltado
+        resultado=ia(tableroAux,tablero,turno*-1);
+        if (turno==1 && resultado > beat)
+          beat=resultado;
+        else if (turno==-1 && resultado < beat)
+          beat=resultado;
         tableroAux[i]=' ';
         if(iguales(tablero,tableroAux))
           best[i]=resultado;
-      }
+      }else
+        best[i]=-50000;
     }
+    
     if(iguales(tableroAux,tablero))
       return mejor(best);
     else if(tresEnRaya(tableroAux)!=-2)
       return tresEnRaya(tableroAux);
     else
-      return peso;
+      return beat;
   }
     
   public static int mejor(int []best){
+    
     int a = 0;
     int b = 1;
+    
     while(b<8&&a<8){
       if(best[a]>best[b])
         if(b>a)
@@ -133,47 +171,44 @@ public class tictactoe{
         return 1;
       else
         return -1;
-    else if (tablero[0]!=' ' && tablero[2]!=' ' && tablero[3]!=' ' && tablero[4]!=' ' && tablero[5]!=' ' && tablero[6]!=' ' && tablero[7]!=' ' && tablero[8]!=' ')
+    else if (tablero[0]!=' ' && tablero[1]!=' '&& tablero[2]!=' ' && tablero[3]!=' ' && tablero[4]!=' ' && tablero[5]!=' ' && tablero[6]!=' ' && tablero[7]!=' ' && tablero[8]!=' ')
       return 0;
      else
       return -2;
   }
   
   public static char[] aux(char []tablero){
-    String [] aux = new String [9];
-    for(int i; i<aux.length; i++){
+    char [] aux = new char [9];
+    for(int i=0; i<aux.length; i++){
       aux[i]=tablero[i];
     }
     return aux;
   }
   
-  public static int imput(){
-    Scanner sc = new scanner(System.in);
+  public static int imput(char [] tablero){
+    
+    Scanner sc = new Scanner(System.in);
+    boolean valid = false;
+    String fallo="";
+    int imp;
     do{
-      int imp="";
-      imp=sc.nextInt();
+      imp=0;
+      do{
+      try{
+        System.out.println(fallo);
+        imp=sc.nextInt();
+        sc.nextLine();
+        valid=true;
+      }catch(InputMismatchException e){
+        valid=false;
+        fallo="CASILLA NO VALIDA";
+        sc.nextLine();
+      }
+      mostrarTablero(tablero);
+      }while(!valid);
       imp--;
-    }while(imp>=9||imp>=-1);
+      fallo="CASILLA NO VALIDA";
+    }while(imp>8||imp<0||tablero[imp]!=' ');
     return imp;
-  }
-  
+  } 
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
