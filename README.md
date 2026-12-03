@@ -17,7 +17,7 @@ javac Tictactoe.java
 java Tictactoe
 ```
 
-También puedes abrir el archivo en Eclipse (u otro IDE) y ejecutar la clase `tictactoe`.
+También puedes abrir el archivo en Eclipse (u otro IDE) y ejecutar la clase `Tictactoe`.
 
 ## Ejemplo de partida
 
@@ -115,7 +115,7 @@ Los métodos que deciden (`ia`, `mejor`, `tresEnRaya`, `iguales`, `aux`) no escr
 - Interfaz gráfica con JavaFX o Swing.
 
 ## Autor
-Codigo original del autor. 
-Documentación asistida por Claude.
 
-Miguel Sousa Da Silva, estudiante de 1º de DAM en la fecha de publicación. 03/12/2026 . GitHub: [miguelsousadasilva](https://github.com/miguelsousadasilva)
+Codigo original del autor.  
+
+Miguel Sousa Da Silva, estudiante de 1º de DAM a fecha de publicación. 03/12/2026 . GitHub: [miguelsousadasilva](https://github.com/miguelsousadasilva)
