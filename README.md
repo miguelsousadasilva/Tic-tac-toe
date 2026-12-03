@@ -115,6 +115,6 @@ Los métodos que deciden (`ia`, `mejor`, `tresEnRaya`, `iguales`, `aux`) no escr
 - Interfaz gráfica con JavaFX o Swing.
 
 ## Autor
-Codigo original del autor
-Documentacion redactada con ayuda de Claude
+Codigo original del autor.
+Documentación asistida por Claude.
 Miguel Sousa Da Silva, estudiante de 1º de DAM en la fecha de publicación. 03/12/2026 . GitHub: [miguelsousadasilva](https://github.com/miguelsousadasilva)
