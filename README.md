@@ -13,8 +13,8 @@ Juego del tres en raya para la terminal, escrito en Java, en el que juegas contr
 Necesitas un JDK de Java 8 o superior.
 
 ```
-javac tictactoe.java
-java tictactoe
+javac Tictactoe.java
+java Tictactoe
 ```
 
 También puedes abrir el archivo en Eclipse (u otro IDE) y ejecutar la clase `tictactoe`.
