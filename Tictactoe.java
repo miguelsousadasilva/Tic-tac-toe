@@ -4,7 +4,7 @@
 import java.util.InputMismatchException;
 import java.util.Scanner;
 
-public class tictactoe{
+public class Tictactoe{
 
   public static void main(String[]args){
     game();
