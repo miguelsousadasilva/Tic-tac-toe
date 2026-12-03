@@ -118,4 +118,4 @@ Los métodos que deciden (`ia`, `mejor`, `tresEnRaya`, `iguales`, `aux`) no escr
 
 Codigo original del autor.  
 
-Miguel Sousa Da Silva, estudiante de 1º de DAM a fecha de publicación. 03/12/2026 . GitHub: [miguelsousadasilva](https://github.com/miguelsousadasilva)
+Miguel Sousa Da Silva, estudiante de 1º de DAM a fecha de publicación. 01/12/2026 . GitHub: [miguelsousadasilva](https://github.com/miguelsousadasilva)
