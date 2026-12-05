@@ -9,7 +9,7 @@ Juego del tres en raya para la terminal, escrito en Java, en el que juegas contr
 Puntuación autopercibida de 1 a 20. La asigno yo según mi nivel en el momento de hacer el proyecto, así que no es una medida objetiva: el mismo proyecto me puntuaría distinto en otro momento. Se compone de dos partes:
 
 │ **Profundidad (de 1 a 7):** la extensión del trabajo, es decir, cuánto hay que construir. Todo proyecto tiene algo de extensión, por lo que el mínimo es 1. El 7 es la mayor extensión de trabajo que puedo abarcar en el momento en que lo hago.  
-│ **Conceptos (de 0 a 13):** la distancia entre lo que sé y lo que necesito para hacer el proyecto. Valoro el conjunto de conceptos necesarios según lo lejos que están de mi nivel actual. Un concepto que ya domino y sé aplicar al instante cuenta 0. Un concepto que no conozco nunca cuenta 0, aunque sea obvio, porque tengo que alcanzarlo, y la puntuación sube cuanto más lejos está. El 13 representa conceptos que no puedo alcanzar con mi nivel, algo que impediría terminar el proyecto, así que un proyecto terminado nunca llega a esa puntuación.  
+│ **Conceptos (de 0 a 13):** la distancia entre lo que sé y lo que necesito para hacer el proyecto. Valoro el conjunto de conceptos necesarios según lo lejos que están de mi nivel actual. Un concepto que ya domino y sé aplicar al instante cuenta 0. Un concepto que no conozco nunca cuenta 0 y suelen partir del 5, aunque sea obvio, tengo que alcanzarlo, y la puntuación sube cuanto más lejos está. El 13 representa conceptos que no puedo alcanzar con mi nivel, algo que impediría terminar el proyecto, así que un proyecto terminado nunca llega a esa puntuación.  
   
 ## Cómo se juega
 
