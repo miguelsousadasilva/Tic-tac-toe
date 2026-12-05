@@ -2,11 +2,20 @@
 
 Juego del tres en raya para la terminal, escrito en Java, en el que juegas contra una IA que calcula siempre la mejor jugada posible con el algoritmo minimax. Si juegas perfecto, empatas; si te equivocas, gana ella.
 
+## Dificultad percibida
+
+**14/20  ▰▰▰▰▰▰▰▰▰▰▰▰▰▰▱▱▱▱▱▱  profundidad 3/7 · conceptos 11/13** 
+
+Puntuación autopercibida de 1 a 20. La asigno yo según mi nivel en el momento de hacer el proyecto, así que no es una medida objetiva: el mismo proyecto me puntuaría distinto en otro momento. Se compone de dos partes:
+
+│ **Profundidad (de 1 a 7):** la extensión del trabajo, es decir, cuánto hay que construir. Todo proyecto tiene algo de extensión, por lo que el mínimo es 1. El 7 es la mayor extensión de trabajo que puedo abarcar en el momento en que lo hago.  
+│ **Conceptos (de 0 a 13):** la distancia entre lo que sé y lo que necesito para hacer el proyecto. Valoro el conjunto de conceptos necesarios según lo lejos que están de mi nivel actual. Un concepto que ya domino y sé aplicar al instante cuenta 0. Un concepto que no conozco nunca cuenta 0, aunque sea obvio, porque tengo que alcanzarlo, y la puntuación sube cuanto más lejos está. El 13 representa conceptos que no puedo alcanzar con mi nivel, algo que impediría terminar el proyecto, así que un proyecto terminado nunca llega a esa puntuación.  
+  
 ## Cómo se juega
 
-- Tú juegas con `o` y empiezas siempre. La IA juega con `x`.
-- Las casillas libres muestran su número (del 1 al 9). Escribe el número de la casilla donde quieres poner tu ficha y pulsa Enter.
-- Si escribes algo que no vale (una letra, un número fuera de rango o una casilla ocupada), el programa te avisa y vuelve a pedirte la jugada sin cerrarse.
+│ Tú juegas con `o` y empiezas siempre. La IA juega con `x`.  
+│ Las casillas libres muestran su número (del 1 al 9). Escribe el número de la casilla donde quieres poner tu ficha y pulsa Enter.  
+│ Si escribes algo que no vale (una letra, un número fuera de rango o una casilla ocupada), el programa te avisa y vuelve a pedirte la jugada sin cerrarse.  
 
 ## Cómo ejecutarlo
 
@@ -27,9 +36,9 @@ Al empezar:
  CASILLA (1-9)
 
  1  |  2  |  3
-- - + - - + - -
+│ - + - - + - -  
  4  |  5  |  6
-- - + - - + - -
+│ - + - - + - -  
  7  |  8  |  9
 ```
 
@@ -39,9 +48,9 @@ Tras jugar el centro, la IA responde en una esquina:
  CASILLA (1-9)
 
  1  |  2  |  x
-- - + - - + - -
+│ - + - - + - -  
  4  |  o  |  6
-- - + - - + - -
+│ - + - - + - -  
  7  |  8  |  9
 ```
 
@@ -49,9 +58,9 @@ Y una partida que termina con victoria de la IA después de un error del jugador
 
 ```
  1  |  o  |  x
-- - + - - + - -
+│ - + - - + - -  
  o  |  o  |  x
-- - + - - + - -
+│ - + - - + - -  
  o  |  x  |  x
 GANA LA IA
 ```
@@ -70,24 +79,41 @@ Solo los tableros terminados tienen nota, y se puntúan desde el punto de vista 
 
 Las notas de las jugadas intermedias no se inventan: se calculan subiendo desde los finales con una regla sencilla. Cuando mueve la IA se queda con la nota **más alta** de sus opciones, y cuando mueve el humano se supone que elegirá la **más baja** para la IA, porque es lo mejor para él.
 
-```
-                  IA elige (MÁXIMO)
-                 /                 \
-          juega A                   juega B
-   humano elige (MÍNIMO)      humano elige (MÍNIMO)
-      /          \                /          \
-    +1           -1             0            +1
-        A vale -1                  B vale 0
-                  => la IA juega B
+```text
+                  ┌─────────────────────┐
+                  │     IA · MÁXIMO     │
+                  │      max(-1, 0)     │
+                  └──────────┬──────────┘
+                             │
+              ┌──────────────┴──────────────┐
+              ▼                             ▼
+      ┌───────────────┐             ┌───────────────┐
+      │    JUGADA A   │             │    JUGADA B   │
+      │ Humano·MÍNIMO │             │ Humano·MÍNIMO │
+      │  min(+1, -1)  │             │  min(0, +1)   │
+      └───────┬───────┘             └───────┬───────┘
+              │                             │
+         ┌────┴────┐                   ┌────┴────┐
+         ▼         ▼                   ▼         ▼
+       ┌────┐    ┌────┐              ┌────┐    ┌────┐
+       │ +1 │    │ -1 │              │  0 │    │ +1 │
+       └────┘    └────┘              └────┘    └────┘
+
+        A vale -1                      B vale 0
+                                            │
+                                            ▼
+                                    ╔═══════════════╗
+                                    ║  IA ELIGE B   ║
+                                    ╚═══════════════╝
 ```
 
 Por eso la IA no depende de que el humano juegue mal: siempre da por hecho que él elige la mejor respuesta.
 
 ### Cómo está escrito
 
-- `tresEnRaya` devuelve la nota de un tablero terminado (`1` gana la `x`, `-1` gana la `o`, `0` empate) o `-2` si la partida sigue.
-- `ia` es **recursiva**. Para cada casilla libre coloca una ficha en una copia del tablero, se llama a sí misma con el turno contrario, deshace la jugada y se queda con la mejor nota según de quién sea el turno.
-- La llamada original (cuando el tablero de trabajo todavía es igual al real) no devuelve una nota sino la **casilla elegida**, calculada con `mejor`. Las demás llamadas solo devuelven notas al nivel de arriba.
+│ `tresEnRaya` devuelve la nota de un tablero terminado (`1` gana la `x`, `-1` gana la `o`, `0` empate) o `-2` si la partida sigue.  
+│ `ia` es **recursiva**. Para cada casilla libre coloca una ficha en una copia del tablero, se llama a sí misma con el turno contrario, deshace la jugada y se queda con la mejor nota según de quién sea el turno.  
+│ La llamada original (cuando el tablero de trabajo todavía es igual al real) no devuelve una nota sino la **casilla elegida**, calculada con `mejor`. Las demás llamadas solo devuelven notas al nivel de arriba.  
 
 ## Estructura del código
 
@@ -106,13 +132,13 @@ Los métodos que deciden (`ia`, `mejor`, `tresEnRaya`, `iguales`, `aux`) no escr
 
 ## Limitaciones y próximos pasos
 
-- Solo hay modo difícil, y el humano empieza siempre con `o`.
-- Se podrían añadir niveles fácil y medio (jugada al azar mezclada con minimax), elegir quién empieza, un modo de dos jugadores y un marcador.
-- La IA trata igual ganar en una jugada que ganar en cinco, así que a veces da rodeos antes de rematar.
-- `tresEnRaya` repite una comprobación por cada línea; se podría recorrer una matriz con las ocho líneas.
-- Se crea un `Scanner` nuevo en cada lectura; lo correcto sería uno solo compartido.
-- Falta un test automático que juegue todas las partidas posibles y compruebe que la IA nunca pierde.
-- Interfaz gráfica con JavaFX o Swing.
+│ Solo hay modo difícil, y el humano empieza siempre con `o`.  
+│ Se podrían añadir niveles fácil y medio (jugada al azar mezclada con minimax), elegir quién empieza, un modo de dos jugadores y un marcador.  
+│ La IA trata igual ganar en una jugada que ganar en cinco, así que a veces da rodeos antes de rematar.  
+│ `tresEnRaya` repite una comprobación por cada línea; se podría recorrer una matriz con las ocho líneas.  
+│ Se crea un `Scanner` nuevo en cada lectura; lo correcto sería uno solo compartido.  
+│ Falta un test automático que juegue todas las partidas posibles y compruebe que la IA nunca pierde.  
+│ Interfaz gráfica con JavaFX o Swing.  
 
 ## Conceptos, recursos y aprendizajes incorporados
 
@@ -120,39 +146,39 @@ Al ser mi primer proyecto publicado, este apartado recoge tanto los recursos de 
 
 ### Importaciones y librerías
 
-- **`java.util.Scanner`**: lectura de las jugadas del usuario mediante `nextInt()` y limpieza de la entrada pendiente mediante `nextLine()`.
-- **`java.util.InputMismatchException`**: captura de errores producidos al introducir datos que no corresponden al tipo esperado.
-- **`System`**: entrada de datos mediante `System.in` y representación del juego en la terminal mediante `System.out.println()`.
+│ **`java.util.Scanner`**: lectura de las jugadas del usuario mediante `nextInt()` y limpieza de la entrada pendiente mediante `nextLine()`.  
+│ **`java.util.InputMismatchException`**: captura de errores producidos al introducir datos que no corresponden al tipo esperado.  
+│ **`System`**: entrada de datos mediante `System.in` y representación del juego en la terminal mediante `System.out.println()`.  
 
 ### Fundamentos de Java
 
-- **Tipos de datos y variables** (`int`, `char`, `boolean`, `String`): almacenamiento de puntuaciones, fichas, estados y mensajes.
-- **Operadores básicos** (aritméticos, lógicos, relacionales y de asignación): realización de cálculos, comparaciones y modificaciones de variables.
-- **Manipulación de arrays unidimensionales**: representación del tablero, almacenamiento de puntuaciones, recorrido, copia, comparación y modificación de elementos.
-- **Estructuras condicionales** (`if`, `else if`, `else`): toma de decisiones mediante condiciones simples, compuestas y anidadas.
-- **Bucles** (`for`, `while`, `do-while`): recorrido de arrays, ejecución de la partida y validación de entradas.
-- **Métodos**: división del programa en funcionalidades mediante parámetros, argumentos y valores de retorno.
-- **Clases y objetos** (`class`, `public`, `static`, `new`): organización del programa e instanciación de objetos de librería.
-- **Gestión de excepciones** (`try`, `catch`): recuperación de errores de entrada sin interrumpir la ejecución.
-- **Paso de argumentos por valor**: transmisión de valores primitivos y referencias a arrays entre métodos.
-- **Ámbito de variables**: gestión de variables locales, parámetros y variables de bloque.
+│ **Tipos de datos y variables** (`int`, `char`, `boolean`, `String`): almacenamiento de puntuaciones, fichas, estados y mensajes.  
+│ **Operadores básicos** (aritméticos, lógicos, relacionales y de asignación): realización de cálculos, comparaciones y modificaciones de variables.  
+│ **Manipulación de arrays unidimensionales**: representación del tablero, almacenamiento de puntuaciones, recorrido, copia, comparación y modificación de elementos.  
+│ **Estructuras condicionales** (`if`, `else if`, `else`): toma de decisiones mediante condiciones simples, compuestas y anidadas.  
+│ **Bucles** (`for`, `while`, `do-while`): recorrido de arrays, ejecución de la partida y validación de entradas.  
+│ **Métodos**: división del programa en funcionalidades mediante parámetros, argumentos y valores de retorno.  
+│ **Clases y objetos** (`class`, `public`, `static`, `new`): organización del programa e instanciación de objetos de librería.  
+│ **Gestión de excepciones** (`try`, `catch`): recuperación de errores de entrada sin interrumpir la ejecución.  
+│ **Paso de argumentos por valor**: transmisión de valores primitivos y referencias a arrays entre métodos.  
+│ **Ámbito de variables**: gestión de variables locales, parámetros y variables de bloque.  
 
 ### Algoritmos y técnicas de programación
 
-- **Programación estructurada y modularización**: separación de la lógica del juego, la interacción con el usuario y la toma de decisiones de la IA.
-- **Minimax**: algoritmo de decisión que permite seleccionar la jugada más favorable suponiendo que el adversario también juega de forma óptima.
-- **Recursividad directa y ramificada**: exploración de múltiples posibilidades mediante llamadas de un método a sí mismo.
-- **Backtracking**: modificación y restauración del tablero durante la exploración de posibles jugadas.
-- **Búsqueda en profundidad (DFS)**: exploración de una rama de movimientos antes de continuar con la siguiente.
-- **Búsqueda exhaustiva**: exploración de las posibles secuencias de movimientos.
-- **Búsqueda lineal**: recorrido secuencial de arrays para localizar y comparar elementos.
-- **Búsqueda de máximos y mínimos**: selección de las puntuaciones más favorables según el participante.
-- **Árboles de decisiones implícitos**: representación de las posibles jugadas mediante los distintos niveles de recursividad.
-- **Simulación y evaluación de estados**: reproducción de posibles situaciones futuras y valoración de sus resultados.
-- **Valores centinela**: utilización de valores especiales para representar estados ajenos a las puntuaciones válidas.
-- **Validación de entradas**: comprobación del tipo, rango y disponibilidad de las casillas seleccionadas.
-- **Gestión de estados y turnos**: control de la evolución de la partida.
-- **Detección de estados terminales**: identificación de victorias, derrotas y empates.
+│ **Programación estructurada y modularización**: separación de la lógica del juego, la interacción con el usuario y la toma de decisiones de la IA.  
+│ **Minimax**: algoritmo de decisión que permite seleccionar la jugada más favorable suponiendo que el adversario también juega de forma óptima.  
+│ **Recursividad directa y ramificada**: exploración de múltiples posibilidades mediante llamadas de un método a sí mismo.  
+│ **Backtracking**: modificación y restauración del tablero durante la exploración de posibles jugadas.  
+│ **Búsqueda en profundidad (DFS)**: exploración de una rama de movimientos antes de continuar con la siguiente.  
+│ **Búsqueda exhaustiva**: exploración de las posibles secuencias de movimientos.  
+│ **Búsqueda lineal**: recorrido secuencial de arrays para localizar y comparar elementos.  
+│ **Búsqueda de máximos y mínimos**: selección de las puntuaciones más favorables según el participante.  
+│ **Árboles de decisiones implícitos**: representación de las posibles jugadas mediante los distintos niveles de recursividad.  
+│ **Simulación y evaluación de estados**: reproducción de posibles situaciones futuras y valoración de sus resultados.  
+│ **Valores centinela**: utilización de valores especiales para representar estados ajenos a las puntuaciones válidas.  
+│ **Validación de entradas**: comprobación del tipo, rango y disponibilidad de las casillas seleccionadas.  
+│ **Gestión de estados y turnos**: control de la evolución de la partida.  
+│ **Detección de estados terminales**: identificación de victorias, derrotas y empates.  
 
 ### Decisiones de implementación
 
